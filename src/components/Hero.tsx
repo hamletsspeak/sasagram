@@ -201,11 +201,11 @@ export default function Hero() {
     <section
       id="home"
       ref={heroRef}
-      className={`relative z-20 blood-divider flex min-h-screen items-start justify-center overflow-hidden bg-transparent px-6 pb-10 pt-[72px] transition-opacity duration-[1100ms] md:px-10 md:pt-[82px] ${
+      className={`phone-hero relative z-20 blood-divider flex min-h-screen items-start justify-center overflow-hidden bg-transparent px-6 pb-10 pt-[72px] transition-opacity duration-[1100ms] md:px-10 md:pt-[82px] ${
         pageVisible ? "opacity-100" : "opacity-0"
       }`}
     >
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="phone-hero-backdrop absolute inset-0 overflow-hidden pointer-events-none">
         {isLive ? (
           <video
             ref={onlineBackgroundRef}
@@ -215,7 +215,7 @@ export default function Hero() {
             preload="metadata"
             aria-hidden="true"
           >
-            <source src={encodeURI("/assets/logo/фон_сайт_онлайн.webm")} type="video/webm" />
+            <source media="(min-width: 48rem)" src={encodeURI("/assets/logo/фон_сайт_онлайн.webm")} type="video/webm" />
           </video>
         ) : (
           <video
@@ -227,16 +227,16 @@ export default function Hero() {
             preload="metadata"
             aria-hidden="true"
           >
-            <source src={encodeURI("/assets/logo/фон_сайт_онлайн.webm")} type="video/webm" />
+            <source media="(min-width: 48rem)" src={encodeURI("/assets/logo/фон_сайт_онлайн.webm")} type="video/webm" />
           </video>
         )}
         <div className="absolute inset-0 bg-black/48" />
         <div className="absolute inset-0 bg-[radial-gradient(110%_85%_at_14%_18%,rgba(151,17,34,0.24),transparent_58%),radial-gradient(95%_82%_at_84%_18%,rgba(99,8,22,0.2),transparent_56%)]" />
       </div>
 
-      <div className="relative z-10 flex h-full w-full max-w-[1440px] items-start pt-[3vh] md:pt-[1vh]">
+      <div className="phone-hero-inner relative z-10 flex h-full w-full max-w-[1440px] items-start pt-[3vh] md:pt-[1vh]">
         <div
-          className={`pointer-events-none absolute left-1/2 top-[6vh] z-20 -translate-x-1/2 text-center transition-all duration-[900ms] ${
+          className={`max-md:hidden pointer-events-none absolute left-1/2 top-[6vh] z-20 -translate-x-1/2 text-center transition-all duration-[900ms] ${
             welcomeVisible ? "translate-y-0 opacity-100" : "-translate-y-5 opacity-0"
           }`}
         >
@@ -245,34 +245,36 @@ export default function Hero() {
           </p>
         </div>
 
-        <div className="flex w-full flex-col items-center justify-start md:flex-row md:items-end md:justify-between">
+        <div className="phone-hero-grid flex w-full flex-col items-center justify-start md:flex-row md:items-end md:justify-between">
           <div
-            className={`relative flex w-full justify-center transition-all duration-[1100ms] md:w-[58%] md:justify-start ${
+            className={`phone-hero-art relative flex w-full justify-center transition-all duration-[1100ms] md:w-[58%] md:justify-start ${
               photoVisible ? "translate-x-0 opacity-100" : "-translate-x-24 opacity-0"
             }`}
           >
-            <div className="relative flex h-[min(82vh,900px)] w-full max-w-[min(86vw,880px)] items-end justify-center md:justify-start">
+            <div className="phone-hero-stage relative flex h-[min(82vh,900px)] w-full max-w-[min(86vw,880px)] items-end justify-center md:justify-start">
               <div className="absolute bottom-[3%] left-[2%] right-[26%] top-[10%] rounded-[64px] bg-[radial-gradient(circle_at_40%_24%,rgba(255,255,255,0.2),rgba(255,255,255,0)_26%),radial-gradient(circle_at_42%_42%,rgba(255,244,214,0.16),rgba(255,244,214,0)_34%),radial-gradient(circle_at_44%_84%,rgba(146,16,34,0.16),rgba(0,0,0,0)_60%)] blur-3xl" />
               <div className="absolute bottom-[18%] left-[11%] right-[33%] top-[20%] rounded-[50%] bg-[radial-gradient(circle,rgba(255,252,240,0.16)_0%,rgba(255,252,240,0.08)_26%,rgba(255,252,240,0)_68%)] blur-2xl" />
+              <span className="phone-only phone-hero-wordmark" aria-hidden="true">SASAVOT</span>
               <Image
                 src={HERO_PHOTO_SRC}
                 alt="Глеб"
                 width={920}
                 height={1280}
                 priority
-                className="relative h-full w-auto max-w-full object-contain object-left-bottom drop-shadow-[0_26px_90px_rgba(0,0,0,0.58)] [filter:drop-shadow(0_0_22px_rgba(255,244,214,0.16))]"
+                className="phone-hero-portrait relative h-full w-auto max-w-full object-contain object-left-bottom drop-shadow-[0_26px_90px_rgba(0,0,0,0.58)] [filter:drop-shadow(0_0_22px_rgba(255,244,214,0.16))]"
               />
             </div>
           </div>
 
-          <div className="mt-2 flex w-full flex-col items-center md:mt-0 md:w-[34%] md:items-start md:pb-[12vh]">
+          <div className="phone-hero-copy mt-2 flex w-full flex-col items-center md:mt-0 md:w-[34%] md:items-start md:pb-[12vh]">
             <h1
-              className={`hero-typewriter-line flex min-h-[64px] items-center justify-center text-center font-audex text-2xl text-white transition-all duration-[900ms] sm:min-h-[82px] sm:text-4xl md:min-h-[112px] md:justify-start md:text-5xl ${
+              className={`phone-hero-heading hero-typewriter-line flex min-h-[64px] items-center justify-center text-center font-audex text-2xl text-white transition-all duration-[900ms] sm:min-h-[82px] sm:text-4xl md:min-h-[112px] md:justify-start md:text-5xl ${
                 titleVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
               }`}
               aria-live="polite"
               aria-label={HERO_TITLE}
             >
+              <span className="phone-only phone-hero-name">{HERO_TITLE}</span>
               <span className="hero-typewriter-track">
                 <span>{typedTitle}</span>
                 <span className="hero-typewriter-cursor" aria-hidden="true" />
@@ -280,12 +282,25 @@ export default function Hero() {
             </h1>
 
             <p
-              className={`mt-4 max-w-md text-center font-type-light-sans text-[11px] uppercase tracking-[0.34em] text-white/50 transition-all duration-700 md:text-left ${
+              className={`max-md:hidden mt-4 max-w-md text-center font-type-light-sans text-[11px] uppercase tracking-[0.34em] text-white/50 transition-all duration-700 md:text-left ${
                 titleVisible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
               }`}
             >
               {isLive ? "Live now" : "Official page"}
             </p>
+            <p className="phone-only phone-hero-status">{streamInfo ? (isLive ? "Сейчас в эфире" : "Не в эфире") : "Страница стримера"}</p>
+            <div className="phone-only phone-hero-actions">
+              <a className="phone-hero-primary" href={isLive ? "/watch" : "/vods"}>
+                {isLive ? <span className="phone-live-dot" aria-hidden="true" /> : null}
+                {isLive ? "Смотреть эфир" : "Смотреть записи"}
+              </a>
+              <a className="phone-hero-secondary" href="#about">
+                История
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 5v14m-5-5 5 5 5-5" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </div>

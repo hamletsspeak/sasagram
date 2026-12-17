@@ -43,12 +43,12 @@ const techSupportUrl = "https://t.me/haworking";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-black/55 py-6">
+    <footer className="phone-footer border-t border-white/10 bg-black/55 py-6">
       <div className="mx-auto w-full max-w-6xl overflow-x-auto px-6">
-        <div className="flex min-w-max items-center gap-6 whitespace-nowrap">
+        <div className="phone-footer-row flex min-w-max items-center gap-6 whitespace-nowrap">
           <FooterReplayButton />
 
-          <div className="ml-auto flex items-center gap-5">
+          <div className="phone-footer-links ml-auto flex items-center gap-5">
             {primaryLinks.map((link) => (
               <a
                 key={link.label}

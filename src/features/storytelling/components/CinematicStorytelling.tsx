@@ -518,6 +518,39 @@ export default function CinematicStorytelling() {
   }, [activeScene]);
 
   useEffect(() => {
+    // The cinematic tracker is desktop-only. Use the visible chapter to drive
+    // the same controls and media during native phone scrolling.
+    const phone = window.matchMedia("(width < 48rem)");
+    const scenes = sceneRefs.current.filter((scene) => scene !== null);
+    let observer: IntersectionObserver | null = null;
+
+    const trackPhoneChapters = () => {
+      observer?.disconnect();
+      if (!phone.matches || scenes.length === 0) return;
+
+      const height = window.innerHeight;
+      const readingPoint = Math.round(height * 0.58);
+      observer = new IntersectionObserver(() => {
+        const next = scenes.findIndex((scene) => {
+          const { top, bottom } = scene.getBoundingClientRect();
+          return top <= readingPoint && bottom > readingPoint;
+        });
+        if (next !== -1) setActiveScene(next);
+      }, { rootMargin: `-${readingPoint - 1}px 0px -${height - readingPoint - 1}px 0px` });
+      scenes.forEach((scene) => observer?.observe(scene));
+    };
+
+    trackPhoneChapters();
+    phone.addEventListener("change", trackPhoneChapters);
+    window.addEventListener("resize", trackPhoneChapters);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", trackPhoneChapters);
+      phone.removeEventListener("change", trackPhoneChapters);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!isDesktopStory || !isStoryActive || activeScene < 1 || activeScene > 2) {
       return;
     }
@@ -1621,8 +1654,9 @@ export default function CinematicStorytelling() {
                     <div className={styles.sceneTwoIntroCard}>
                       <h2 className={styles.sceneTwoIntroTitle}>{STORY_SCENES[1]?.title}</h2>
                       <p className={styles.sceneTwoIntroText}>
-                        Сначала нажми <span>start</span>, чтобы начать. Затем выбирай пункты слева:
-                        ты увидишь подсветку нужной области, а справа появится понятное объяснение.
+                        <span className={styles.sceneTwoDesktopInstructions}>Сначала нажми <em>start</em>, чтобы начать. Затем выбирай пункты слева:
+                        ты увидишь подсветку нужной области, а справа появится понятное объяснение.</span>
+                        <span className={styles.sceneTwoPhoneInstructions}>Нажми <em>start</em> и выбери команду. На модели подсветится нужная область, а объяснение появится в консоли ниже.</span>
                       </p>
                     </div>
                     <div className={styles.sceneTwoCommands}>

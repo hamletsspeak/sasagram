@@ -1,0 +1,118 @@
+/* Phone composition. Desktop keeps the original rail, cinematic grid and footer. */
+.phone-only { display: none; }
+
+@media (width < 48rem) {
+  :root {
+    --phone-edge: clamp(1rem, 5vw, 1.5rem);
+  }
+
+  html[data-disclaimer-visible="true"] .phone-hero-actions {
+    visibility: hidden;
+  }
+
+  .phone-hero {
+    min-height: 100svh;
+    padding: max(.4rem, env(safe-area-inset-top, 0px)) 0 clamp(1.1rem, 4svh, 2.6rem);
+    opacity: 1;
+    align-items: center;
+    transition: none;
+    background: #10090c;
+  }
+
+  .phone-hero-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #170a11 0, #3a0d1990 29%, #10090c 88%);
+  }
+
+  .phone-hero-inner { padding-top: 0; }
+  .phone-hero-grid { align-items: stretch; }
+  .phone-hero .phone-hero-art { opacity: 1; translate: none; transform: none; transition: none; }
+  .phone-hero-stage {
+    isolation: isolate;
+    width: 100%;
+    max-width: none;
+    height: clamp(11rem, 52svh, 31rem);
+    overflow: hidden;
+    align-items: end;
+  }
+
+  .phone-hero-wordmark {
+    display: block;
+    position: absolute;
+    inset: clamp(.8rem, 5svh, 2rem) 0 auto;
+    text-align: center;
+    color: #ffd2db;
+    opacity: .72;
+    font: 700 min(15vw, 7rem)/.82 "Gropled Bold", sans-serif;
+    letter-spacing: -.04em;
+    user-select: none;
+    z-index: -1;
+  }
+
+  .phone-hero-portrait {
+    width: 100%;
+    height: 100%;
+    object-position: center bottom;
+    mask-image: linear-gradient(#000 72%, transparent 100%);
+  }
+
+  .phone-hero-copy {
+    z-index: 1;
+    margin: clamp(-2.4rem, -4svh, -1rem) 0 0;
+    align-items: flex-start;
+    padding-inline: var(--phone-edge);
+  }
+
+  .phone-hero .hero-typewriter-track { display: none; }
+  .phone-hero .phone-hero-heading {
+    display: block;
+    min-height: 0;
+    max-width: 16ch;
+    margin: 0;
+    opacity: 1;
+    translate: none;
+    transform: none;
+    transition: none;
+    text-align: left;
+    font: 700 clamp(1.7rem, 7vw, 3.6rem)/1.12 "Gropled Bold", "Audex", sans-serif;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+
+  .phone-hero-name { display: inline; }
+  .phone-hero-status {
+    display: block;
+    margin-top: .7rem;
+    color: #e5c7d0;
+    font-size: .875rem;
+    line-height: 1.3;
+  }
+  .phone-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin-top: .95rem; }
+  .phone-hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: .44rem;
+    justify-content: center;
+    min-height: 44px;
+    padding: .6rem .82rem;
+    border-radius: .45rem;
+    font-weight: 700;
+    font-size: clamp(.78rem, 3.4vw, .98rem);
+  }
+
+  .phone-hero-primary { background: #a92542; color: #fff; }
+  .phone-hero-secondary { border: 1px solid #a57784; color: #ffe8ec; }
+  .phone-live-dot { width: .47rem; height: .47rem; border-radius: 50%; background: #fff; flex: none; }
+
+  .phone-footer { padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px)); }
+  .phone-footer-row { flex-direction: column; align-items: flex-start; gap: .65rem; min-width: 0; white-space: normal; }
+  .phone-footer-links { margin-left: 0; gap: .5rem 1rem; flex-wrap: wrap; }
+  .phone-footer-links > a { min-height: 44px; }
+
+  .phone-hero-actions :focus-visible {
+    outline: 2px solid #ffc6d3;
+    outline-offset: -2px;
+  }
+}
