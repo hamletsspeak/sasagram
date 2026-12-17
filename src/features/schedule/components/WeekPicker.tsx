@@ -3,6 +3,7 @@ import { CalendarWeek, WeekGroup } from "@/features/schedule/types";
 import { monthLabelRu } from "@/features/schedule/lib/date";
 
 type WeekPickerProps = {
+  fitMobileRow?: boolean;
   calendarRef: RefObject<HTMLDivElement | null>;
   calendarOpen: boolean;
   calendarMonthStart: Date;
@@ -24,6 +25,7 @@ type WeekPickerProps = {
 const WEEKDAY_LABELS = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"];
 
 export const WeekPicker = memo(function WeekPicker({
+  fitMobileRow = false,
   calendarRef,
   calendarOpen,
   calendarMonthStart,
@@ -48,22 +50,22 @@ export const WeekPicker = memo(function WeekPicker({
     calendarMonthStart.getMonth() === currentMonthStart.getMonth();
 
   return (
-    <div ref={calendarRef} className="relative">
+    <div ref={calendarRef} className={fitMobileRow ? "relative max-md:static max-md:min-w-0 max-md:flex-1" : "relative"}>
       <button
         type="button"
         onClick={onToggle}
-        className="flex h-9 min-w-[168px] items-center justify-between rounded-xl border border-zinc-700/90 bg-zinc-900/75 px-3 text-sm text-gray-100 transition-colors hover:border-red-500/65 hover:bg-zinc-900"
+        className={`flex h-9 min-w-[168px] items-center justify-between rounded-xl border border-zinc-700/90 bg-zinc-900/75 px-3 text-sm text-gray-100 transition-colors hover:border-red-500/65 hover:bg-zinc-900 ${fitMobileRow ? "max-md:h-11 max-md:w-full max-md:min-w-0 max-md:gap-1 max-md:px-2" : ""}`}
         aria-expanded={calendarOpen}
         aria-label="Открыть календарь недель"
       >
         <span className="font-type-light-sans">{selectedWeekRangeLabel}</span>
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className={`h-4 w-4 transition-transform ${calendarOpen ? "rotate-180" : ""}`}>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className={`h-4 w-4 shrink-0 transition-transform ${calendarOpen ? "rotate-180" : ""}`}>
           <path d="m5.5 7.5 4.5 5 4.5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
 
       {calendarOpen ? (
-        <div className="absolute left-0 top-[calc(100%+8px)] z-20 w-[286px] max-w-[calc(100vw-24px)] rounded-2xl border border-red-950/45 bg-[#141116] p-3 shadow-2xl">
+        <div className={`absolute left-0 top-[calc(100%+8px)] z-20 w-[286px] max-w-[calc(100vw-24px)] rounded-2xl border border-red-950/45 bg-[#141116] p-3 shadow-2xl ${fitMobileRow ? "max-md:max-h-[50dvh] max-md:max-w-full max-md:overflow-y-auto" : ""}`}>
           <div className="mb-3 flex items-center justify-between text-white">
             <p className="text-2xl font-semibold capitalize">{monthLabelRu(calendarMonthStart)}</p>
             <div className="flex items-center gap-2">
@@ -131,7 +133,7 @@ export const WeekPicker = memo(function WeekPicker({
                           if (!isSelectable) return;
                           onSelectWeek(week.key);
                         }}
-                        className={`font-type-light-sans h-8 w-8 justify-self-center rounded-full text-sm transition-colors ${
+                        className={`font-type-light-sans h-8 w-full max-w-8 justify-self-center rounded-full text-sm transition-colors ${
                           day.inMonth ? "text-white" : "text-zinc-500"
                         } ${!isSelectable ? "cursor-not-allowed" : "hover:text-white"} ${
                           isTodayDay ? "ring-1 ring-red-400/70 bg-red-900/25 font-semibold" : ""

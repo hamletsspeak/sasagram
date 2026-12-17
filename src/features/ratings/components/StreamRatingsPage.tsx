@@ -218,7 +218,7 @@ export function StreamRatingsPage() {
           <div className="flex h-full min-h-0 flex-col overflow-hidden border-y border-white/10 bg-[linear-gradient(180deg,rgba(15,15,18,0.86),rgba(8,8,11,0.92))]">
             <div className="border-b border-white/8 bg-[linear-gradient(180deg,rgba(24,24,27,0.9),rgba(12,12,14,0.9))] px-[12px] py-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 max-md:relative max-md:w-full">
                   <button
                     type="button"
                     onClick={() => {
@@ -226,7 +226,7 @@ export function StreamRatingsPage() {
                       setSelectedWeekKey(weeks[safeWeekIndex - 1].key);
                     }}
                     disabled={safeWeekIndex === 0}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-700/90 bg-zinc-900/75 text-gray-200 transition hover:border-red-500/65 hover:text-red-200 disabled:opacity-40"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center max-md:h-11 max-md:w-11 rounded-full border border-zinc-700/90 bg-zinc-900/75 text-gray-200 transition hover:border-red-500/65 hover:text-red-200 disabled:opacity-40"
                     aria-label="Предыдущая неделя"
                   >
                     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-4 w-4">
@@ -235,6 +235,7 @@ export function StreamRatingsPage() {
                   </button>
 
                   <WeekPicker
+                    fitMobileRow
                     calendarRef={calendarRef}
                     calendarOpen={calendarOpen}
                     calendarMonthStart={calendarMonthStart}
@@ -271,7 +272,7 @@ export function StreamRatingsPage() {
                       setSelectedWeekKey(weeks[safeWeekIndex + 1].key);
                     }}
                     disabled={safeWeekIndex >= weeks.length - 1}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-700/90 bg-zinc-900/75 text-gray-200 transition hover:border-red-500/65 hover:text-red-200 disabled:opacity-40"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center max-md:h-11 max-md:w-11 rounded-full border border-zinc-700/90 bg-zinc-900/75 text-gray-200 transition hover:border-red-500/65 hover:text-red-200 disabled:opacity-40"
                     aria-label="Следующая неделя"
                   >
                     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-4 w-4">
