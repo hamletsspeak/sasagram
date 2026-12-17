@@ -236,7 +236,7 @@ export default function Hero() {
 
       <div className="phone-hero-inner relative z-10 flex h-full w-full max-w-[1440px] items-start pt-[3vh] md:pt-[1vh]">
         <div
-          className={`max-md:hidden pointer-events-none absolute left-1/2 top-[6vh] z-20 -translate-x-1/2 text-center transition-all duration-[900ms] ${
+          className={`phone-hero-desktop max-md:hidden pointer-events-none absolute left-1/2 top-[6vh] z-20 -translate-x-1/2 text-center transition-all duration-[900ms] ${
             welcomeVisible ? "translate-y-0 opacity-100" : "-translate-y-5 opacity-0"
           }`}
         >
@@ -254,7 +254,6 @@ export default function Hero() {
             <div className="phone-hero-stage relative flex h-[min(82vh,900px)] w-full max-w-[min(86vw,880px)] items-end justify-center md:justify-start">
               <div className="absolute bottom-[3%] left-[2%] right-[26%] top-[10%] rounded-[64px] bg-[radial-gradient(circle_at_40%_24%,rgba(255,255,255,0.2),rgba(255,255,255,0)_26%),radial-gradient(circle_at_42%_42%,rgba(255,244,214,0.16),rgba(255,244,214,0)_34%),radial-gradient(circle_at_44%_84%,rgba(146,16,34,0.16),rgba(0,0,0,0)_60%)] blur-3xl" />
               <div className="absolute bottom-[18%] left-[11%] right-[33%] top-[20%] rounded-[50%] bg-[radial-gradient(circle,rgba(255,252,240,0.16)_0%,rgba(255,252,240,0.08)_26%,rgba(255,252,240,0)_68%)] blur-2xl" />
-              <span className="phone-only phone-hero-wordmark" aria-hidden="true">SASAVOT</span>
               <Image
                 src={HERO_PHOTO_SRC}
                 alt="Глеб"
@@ -282,7 +281,7 @@ export default function Hero() {
             </h1>
 
             <p
-              className={`max-md:hidden mt-4 max-w-md text-center font-type-light-sans text-[11px] uppercase tracking-[0.34em] text-white/50 transition-all duration-700 md:text-left ${
+              className={`phone-hero-desktop max-md:hidden mt-4 max-w-md text-center font-type-light-sans text-[11px] uppercase tracking-[0.34em] text-white/50 transition-all duration-700 md:text-left ${
                 titleVisible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
               }`}
             >
