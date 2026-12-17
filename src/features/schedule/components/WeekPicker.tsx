@@ -65,7 +65,7 @@ export const WeekPicker = memo(function WeekPicker({
       </button>
 
       {calendarOpen ? (
-        <div className={`absolute left-0 top-[calc(100%+8px)] z-20 w-[286px] max-w-[calc(100vw-24px)] rounded-2xl border border-red-950/45 bg-[#141116] p-3 shadow-2xl ${fitMobileRow ? "max-md:max-h-[50dvh] max-md:max-w-full max-md:overflow-y-auto" : ""}`}>
+        <div className={`absolute left-0 top-[calc(100%+8px)] z-20 w-[286px] max-w-[calc(100vw-24px)] rounded-2xl border border-red-950/45 bg-[#141116] p-3 shadow-2xl ${fitMobileRow ? "max-md:max-h-[min(50dvh,calc(100dvh-10rem))] max-md:max-w-full max-md:overflow-y-auto" : ""}`}>
           <div className="mb-3 flex items-center justify-between text-white">
             <p className="text-2xl font-semibold capitalize">{monthLabelRu(calendarMonthStart)}</p>
             <div className="flex items-center gap-2">
