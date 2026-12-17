@@ -1609,6 +1609,16 @@
     min-height: max(25rem, 88svh);
   }
 
+  .scrollBanner,
+  .scrollBannerSecondary {
+    right: .75rem;
+    max-width: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    line-height: 1.08;
+  }
+
   .sceneModelStage {
     position: relative;
     width: 100%;
