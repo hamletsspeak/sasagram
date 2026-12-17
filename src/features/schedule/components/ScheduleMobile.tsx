@@ -32,7 +32,7 @@ export const ScheduleMobile = memo(function ScheduleMobile({
           type="button"
           onClick={onPrevWeek}
           disabled={safeWeekIndex === 0}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-zinc-700/90 bg-zinc-900/75 text-gray-200 disabled:opacity-40"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-700/90 bg-zinc-900/75 text-gray-200 disabled:opacity-40"
           aria-label="Предыдущая неделя"
         >
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-4 w-4">
@@ -40,7 +40,7 @@ export const ScheduleMobile = memo(function ScheduleMobile({
           </svg>
         </button>
 
-        <p className="font-type-light-sans min-w-0 flex-1 px-2 py-[3px] text-center text-[clamp(0.9375rem,5vw,1.3125rem)] leading-none font-semibold text-gray-100">
+        <p className="font-type-light-sans flex-1 px-2 py-[3px] text-center text-[21px] leading-none font-semibold text-gray-100">
           {selectedWeekRangeLabel}
         </p>
 
@@ -48,7 +48,7 @@ export const ScheduleMobile = memo(function ScheduleMobile({
           type="button"
           onClick={onNextWeek}
           disabled={safeWeekIndex >= weeks.length - 1}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-zinc-700/90 bg-zinc-900/75 text-gray-200 disabled:opacity-40"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-700/90 bg-zinc-900/75 text-gray-200 disabled:opacity-40"
           aria-label="Следующая неделя"
         >
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-4 w-4">
@@ -61,7 +61,7 @@ export const ScheduleMobile = memo(function ScheduleMobile({
         <button
           type="button"
           onClick={onJumpToday}
-          className="min-h-11 rounded-full bg-rose-700/90 px-3 py-1.5 text-xs font-semibold text-white"
+          className="rounded-full bg-rose-700/90 px-3 py-1.5 text-xs font-semibold text-white"
         >
           Сегодня
         </button>

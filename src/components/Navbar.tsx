@@ -145,7 +145,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={restartFromBeginning}
-            className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 transition hover:border-white/30 hover:bg-white/10 md:h-11 md:w-11"
+            className="group flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-white/5 transition hover:border-white/30 hover:bg-white/10 md:h-11 md:w-11"
             aria-label="Перезапустить сайт с самого начала"
           >
             <Image
@@ -163,7 +163,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => window.location.assign("/watch")}
-            className="absolute bottom-5 left-1/2 z-20 inline-flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full border border-red-300/70 bg-red-600 text-[9px] font-bold uppercase tracking-[0.2em] text-white shadow-[0_0_18px_rgba(239,68,68,0.55)] transition hover:scale-105 hover:bg-red-500 md:bottom-6 md:h-11 md:w-11 md:text-[10px]"
+            className="absolute bottom-5 left-1/2 z-20 inline-flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border border-red-300/70 bg-red-600 text-[9px] font-bold uppercase tracking-[0.2em] text-white shadow-[0_0_18px_rgba(239,68,68,0.55)] transition hover:scale-105 hover:bg-red-500 md:bottom-6 md:h-11 md:w-11 md:text-[10px]"
             aria-label="Открыть страницу стрима"
           >
             <span className="animate-pulse">LIVE</span>
@@ -188,12 +188,10 @@ export default function Navbar() {
       <button
         type="button"
         onClick={() => setMenuOpen((prev) => !prev)}
-        className={`fixed left-[27px] top-1/2 z-[130] -translate-y-1/2 text-zinc-100 transition-all duration-[900ms] hover:text-white max-md:flex max-md:h-11 max-md:w-11 max-md:items-center max-md:justify-center md:left-[38px] ${
+        className={`fixed left-[27px] top-1/2 z-[130] -translate-y-1/2 text-zinc-100 transition-all duration-[900ms] hover:text-white md:left-[38px] ${
           railVisible ? "-translate-x-1/2 opacity-100" : "translate-x-[-120%] opacity-0"
         }`}
-        aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}
-        aria-expanded={menuOpen}
-        aria-controls="site-navigation"
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
       >
         <span className={`nav-rail-toggle ${menuOpen ? "is-open" : ""}`} aria-hidden="true">
           <span />
@@ -209,16 +207,14 @@ export default function Navbar() {
         />
 
         <div
-          id="site-navigation"
-          inert={!menuOpen}
-          className={`absolute inset-0 max-md:overflow-y-auto border-t border-white/10 bg-black transition-transform duration-500 ease-out ${
+          className={`absolute inset-0 border-t border-white/10 bg-black transition-transform duration-500 ease-out ${
             menuOpen ? "translate-y-0" : "-translate-y-full"
           }`}
         >
           <div className="grid h-full min-h-full grid-cols-1 min-[992px]:grid-cols-[minmax(0,58%)_minmax(0,42%)]">
             <ul className="relative z-10 flex h-full flex-col">
               {navLinks.map((link, index) => (
-                <li key={link.href} className="flex-1 max-md:min-h-11 border-b border-white/10 first:border-t">
+                <li key={link.href} className="flex-1 border-b border-white/10 first:border-t">
                   <Link
                   href={link.href}
                   prefetch={link.prefetch}
@@ -227,13 +223,13 @@ export default function Navbar() {
                   onFocus={() => setHoveredHref(link.href)}
                   onBlur={() => setHoveredHref(null)}
                     onClick={(event) => handleNavClick(event, link.href)}
-                    className="group flex h-full items-center px-3 md:px-10"
+                    className="group flex h-full items-center px-6 md:px-10"
                   >
-                    <span className="mr-2 shrink-0 text-xs md:mr-3 font-medium align-middle text-white/45 md:text-sm">
+                    <span className="mr-3 text-xs font-medium align-middle text-white/45 md:text-sm">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span
-                      className={`min-w-0 max-md:[overflow-wrap:anywhere] text-[clamp(1.375rem,7vw,4.5rem)] md:text-[clamp(2rem,7vw,4.5rem)] uppercase leading-[0.9] tracking-[-0.02em] transition-all duration-200 ${
+                      className={`text-[clamp(2rem,7vw,4.5rem)] uppercase leading-[0.9] tracking-[-0.02em] transition-all duration-200 ${
                         isLinkActive(link.href)
                           ? "font-gropled-bold text-white"
                           : "font-gropled-hollow text-white/20 [text-shadow:0_0_0_rgba(0,0,0,0)]"

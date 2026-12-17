@@ -542,17 +542,8 @@
   color: rgba(212, 223, 229, 0.84);
 }
 
-.sceneTwoIntroText :is(.sceneTwoDesktopInstructions, .sceneTwoPhoneInstructions) {
-  color: inherit;
-}
-
-.sceneTwoIntroText em {
+.sceneTwoIntroText span {
   color: rgba(157, 230, 255, 0.98);
-  font-style: normal;
-}
-
-.sceneTwoPhoneInstructions {
-  display: none;
 }
 
 .sceneTwoCommands {
@@ -1599,102 +1590,5 @@
   .sceneBg,
   .keyword {
     will-change: auto;
-  }
-}
-
-
-/* The same four scenes become shorter vertical chapters below the phone cover. */
-@media (width < 48rem) {
-  .scene {
-    min-height: max(25rem, 88svh);
-  }
-
-  .scrollBanner,
-  .scrollBannerSecondary {
-    right: .75rem;
-    max-width: none;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    text-wrap: balance;
-    line-height: 1.08;
-  }
-
-  .sceneModelStage {
-    position: relative;
-    width: 100%;
-    display: grid;
-    min-width: 0;
-    gap: 1rem;
-    padding: 1rem var(--phone-edge, 1rem) 1.5rem;
-  }
-
-  .sceneModelGridBackdrop {
-    display: none;
-  }
-
-  .sceneTwoSidebar {
-    position: static;
-    min-width: 0;
-    gap: .7rem;
-  }
-
-  .sceneTwoDesktopInstructions {
-    display: none;
-  }
-
-  .sceneTwoPhoneInstructions {
-    display: inline;
-  }
-
-  .sceneTwoIntroCard {
-    max-width: none;
-  }
-
-  .sceneTwoCommands {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .sceneModelStage .sceneModelCanvas {
-    grid-row: 2;
-    min-height: 12rem;
-    max-height: 20rem;
-    height: clamp(12rem, 33svh, 20rem) !important;
-    border: 1px solid #3a3038;
-  }
-
-  .sceneModelStage .sceneModelCanvas canvas {
-    touch-action: pan-y !important;
-  }
-
-  .sceneTwoTerminalPanel {
-    visibility: hidden;
-    display: none;
-  }
-
-  .sceneTwoTerminalPanelVisible {
-    display: flex;
-    visibility: visible;
-    position: relative;
-    inset: auto;
-    grid-row: 3;
-    width: 100%;
-    min-height: 12rem;
-    max-height: 19rem;
-    border: 1px solid #676066;
-    box-shadow: none;
-  }
-
-  .sceneTwoFixedPanel {
-    height: clamp(12rem, 32svh, 19rem);
-  }
-
-  .sceneTwoItem {
-    min-width: 0;
-    min-height: 44px;
-  }
-
-  .sceneThreePoemBackdrop {
-    height: min(83%, 40rem);
   }
 }
